@@ -1,12 +1,25 @@
-import { postRepository } from '@/repositories/posts';
-// import { postsTable } from './schema';
+import { drizzleDb } from '.';
+import { postsTable } from './schema';
+import { JsonPostRepository } from '@/repositories/posts/implementations/JsonPostRepository';
 
 (async () => {
   // const post = await drizzleDb.select().from(postsTable);
   // console.log('opções', post);
-
-  const posts = await postRepository.findAll();
-  posts.forEach(post => console.log(post.title));
-
+  // posts.forEach(post => console.log(post.title));
   // console.log(sqliteDatabasePath);
+
+  const jsonRepository = new JsonPostRepository();
+  const posts = await jsonRepository.findAll();
+
+  try {
+    await drizzleDb.delete(postsTable);
+    await drizzleDb.insert(postsTable).values(posts);
+    console.log('');
+    console.log('Posts salvos na base de dados');
+  } catch (e) {
+    console.log('');
+    console.log('Erro ao popular Banco de dados');
+    console.log('');
+    console.log(e);
+  }
 })();
