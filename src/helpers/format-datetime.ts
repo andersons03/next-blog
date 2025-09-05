@@ -15,3 +15,9 @@ export function formatRelativeDate(rawDate: string) {
     addSuffix: true,
   });
 }
+
+export function formatHour(timestamp: number) {
+  const date = new Date(timestamp);
+
+  return format(date, 'HH:mm:ss', { locale: ptBR });
+}
