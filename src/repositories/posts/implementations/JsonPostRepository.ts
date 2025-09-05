@@ -50,7 +50,7 @@ export class JsonPostRepository implements IPostRepository {
     return foundPost;
   }
 
-  async findBySlug(slug: string): Promise<PostModel> {
+  async findBySlugPublic(slug: string): Promise<PostModel> {
     const posts = await this.findAllPublic();
     const foundPost = posts.find(post => post.slug === slug);
     if (!foundPost) {

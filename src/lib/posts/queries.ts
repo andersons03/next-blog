@@ -15,7 +15,9 @@ export const findBySlugCached = cache(async (slug: string) => {
   //   post = await postRepository.findBySlug(slug);
   // } catch {}
 
-  const post = await postRepository.findBySlug(slug).catch(() => undefined);
+  const post = await postRepository
+    .findBySlugPublic(slug)
+    .catch(() => undefined);
 
   if (!post) {
     notFound();
