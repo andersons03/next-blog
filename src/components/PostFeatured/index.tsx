@@ -1,6 +1,6 @@
 import PostSummary from '../PostSummary';
 import { PostCover } from '../PostCover';
-import { findAllPublicPostsCached } from '@/lib/posts/queries';
+import { findAllPublicPostsCached } from '@/lib/posts/queries/public';
 
 const PostFeatured = async () => {
   const posts = await findAllPublicPostsCached();

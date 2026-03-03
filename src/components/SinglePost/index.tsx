@@ -1,4 +1,4 @@
-import { findBySlugCached } from '@/lib/posts/queries';
+import { findPublicPostBySlugCached } from '@/lib/posts/queries/public';
 import Image from 'next/image';
 import { PostDate } from '../PostDate';
 import ReactMarkdown from 'react-markdown';
@@ -6,7 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
 
 export const SinglePost = async ({ slug }: { slug: string }) => {
-  const post = await findBySlugCached(slug);
+  const post = await findPublicPostBySlugCached(slug);
   return (
     <article>
       <header className='mb-14'>
