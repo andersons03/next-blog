@@ -2,8 +2,8 @@ export const dynamic = 'force-dynamic';
 
 import { findAllPostAdmin } from '@/lib/posts/queries/admin';
 import clsx from 'clsx';
-import { Trash2Icon } from 'lucide-react';
 import Link from 'next/link';
+import { DeleteAdminPost } from '../Admin/DeletePostAdmin';
 
 export default async function PostsListAdmin() {
   const posts = await findAllPostAdmin();
@@ -27,17 +27,7 @@ export default async function PostsListAdmin() {
               </span>
             )}
 
-            <button
-              aria-label={`apagar o post ${post.title}`}
-              title={`apagar o post ${post.title}`}
-              className={clsx(
-                'text-red-600 cursor-pointer transition',
-                '[&_svg]:w-4 [&_svg]:h-4',
-                'hover:scale-120 hover:text-red-800',
-              )}
-            >
-              <Trash2Icon />
-            </button>
+            <DeleteAdminPost id={post.id} title={post.title} />
           </div>
         );
       })}
