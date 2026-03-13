@@ -1,6 +1,10 @@
 'use server';
 
-export async function deletePostAction(formData: FormData) {
-  const title = formData.get('title');
-  console.log('clicado: ' + title);
+import { asyncDelay } from '@/helpers/async-delay';
+
+export async function deletePostAction(id: string) {
+  await asyncDelay(1000);
+  console.log('clicado: ' + id);
+
+  return id;
 }
