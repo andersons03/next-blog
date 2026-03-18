@@ -4,7 +4,8 @@ import { drizzleDb } from '@/db/drizzle';
 import { logColor } from '@/helpers/log-color';
 import { asyncDelay } from '@/helpers/async-delay';
 import { SIMULATE_WAIT_IN_MS } from '@/lib/constants';
-// import { postsTable } from '@/db/drizzle/schema';
+import { postsTable } from '@/db/drizzle/schema';
+import { eq } from 'drizzle-orm';
 // import { count, eq } from 'drizzle-orm';
 
 export class DrizzlePostRepository implements IPostRepository {
@@ -47,6 +48,19 @@ export class DrizzlePostRepository implements IPostRepository {
     });
 
     if (!result) throw new Error('Post não encontrado.');
+
+    return result;
+  }
+
+  async deleteById(postId: string): Promise<{ deletedPost: string }[]> {
+    logColor(Date.now(), 'deleteById');
+
+    const result = await drizzleDb
+      .delete(postsTable)
+      .where(eq(postsTable.id, postId))
+      .returning({ deletedPost: postsTable.title });
+
+    if (result.length <= 0) throw new Error('Post não encontrado.');
 
     return result;
   }

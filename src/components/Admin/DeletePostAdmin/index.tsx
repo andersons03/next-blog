@@ -25,7 +25,7 @@ export function DeleteAdminPost({ id, title }: DeleteAdminPostProps) {
     startTranstion(async () => {
       const result = await deletePostAction(id);
       setShowDialog(false);
-      alert('Post clicado: ' + result);
+      alert(result.message);
     });
   }
 
