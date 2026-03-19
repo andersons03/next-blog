@@ -5,6 +5,7 @@ import { Dialog } from '@/components/Dialog';
 import clsx from 'clsx';
 import { Trash2Icon } from 'lucide-react';
 import { useState, useTransition } from 'react';
+import { toast } from 'react-toastify';
 
 type DeleteAdminPostProps = {
   id: string;
@@ -24,8 +25,14 @@ export function DeleteAdminPost({ id, title }: DeleteAdminPostProps) {
 
     startTranstion(async () => {
       const result = await deletePostAction(id);
+
+      if (!result.status) {
+        toast.error(result.message);
+        return;
+      }
+
       setShowDialog(false);
-      alert(result.message);
+      toast.success('Post apagado com sucesso!');
     });
   }
 

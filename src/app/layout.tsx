@@ -3,6 +3,7 @@ import Container from '@/components/Container';
 import { Header } from '@/components/Header';
 import './globals.css';
 import { Footer } from '@/components/Footer';
+import { ToastifyContainer } from '@/components/ToastifyContainer';
 
 export const metadata: Metadata = {
   title: {
@@ -23,6 +24,7 @@ export default async function RootLayout({
           {children}
           <Footer />
         </Container>
+        <ToastifyContainer />
       </body>
     </html>
   );

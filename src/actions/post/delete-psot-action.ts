@@ -10,6 +10,7 @@ export async function deletePostAction(id: string) {
 
   if (!id || typeof id !== 'string') {
     return {
+      status: false,
       message: 'Dados inálidos',
     };
   }
@@ -18,6 +19,7 @@ export async function deletePostAction(id: string) {
 
   if (findedPost == undefined) {
     return {
+      status: false,
       message: 'Post não encontrado.',
     };
   }
@@ -26,6 +28,7 @@ export async function deletePostAction(id: string) {
 
   if (result === undefined) {
     return {
+      status: false,
       message: 'Erro ao deletar o post',
     };
   }
@@ -36,6 +39,7 @@ export async function deletePostAction(id: string) {
   revalidateTag('postsAdmin');
 
   return {
-    message: `${findedPost.title} deletado`,
+    status: true,
+    message: 'Post deletado com sucesso!',
   };
 }
