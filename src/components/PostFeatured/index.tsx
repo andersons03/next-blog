@@ -1,10 +1,20 @@
 import PostSummary from '../PostSummary';
 import { PostCover } from '../PostCover';
 import { findAllPublicPostsCached } from '@/lib/posts/queries/public';
+import { ErrorMessage } from '../ErrorMessage';
 
 const PostFeatured = async () => {
   const posts = await findAllPublicPostsCached();
   const post = posts[0];
+
+  if (posts.length <= 0) {
+    return (
+      <ErrorMessage
+        contentTitle='Ops 😅'
+        content='Nenhum post cadastrado ainda.'
+      />
+    );
+  }
 
   const slug = post.slug;
   const postLink = `/post/${slug}`;

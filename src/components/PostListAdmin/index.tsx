@@ -4,9 +4,19 @@ import { findAllPostAdminCached } from '@/lib/posts/queries/admin';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { DeleteAdminPost } from '../Admin/DeletePostAdmin';
+import { ErrorMessage } from '../ErrorMessage';
 
 export default async function PostsListAdmin() {
   const posts = await findAllPostAdminCached();
+
+  if (posts.length <= 0) {
+    return (
+      <ErrorMessage
+        contentTitle='Ei 😕'
+        content='Sem post cadastrado, queria tanto ler alguma coisa!'
+      />
+    );
+  }
 
   return (
     <div className='mb-16'>

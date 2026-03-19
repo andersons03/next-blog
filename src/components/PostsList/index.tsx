@@ -5,7 +5,9 @@ import { findAllPublicPostsCached } from '@/lib/posts/queries/public';
 
 async function PostsList() {
   const posts = await findAllPublicPostsCached();
-  logColor('Carregado', Date.now());
+  logColor('Home carregada', Date.now());
+
+  if (posts.length <= 1) return null;
 
   return (
     <section className='grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3'>

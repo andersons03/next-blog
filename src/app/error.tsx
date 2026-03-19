@@ -8,7 +8,7 @@ type RootErrorPage = {
 };
 
 const RootErrorPage = () => {
-  return <ErrorMessage title='Erro' contentTitle='Erro no path' />;
+  return <ErrorMessage pageTitle='Erro' contentTitle='Erro no path' />;
 };
 
 export default RootErrorPage;
