@@ -1,12 +1,12 @@
 export const dynamic = 'force-dynamic';
 
-import { findAllPostAdmin } from '@/lib/posts/queries/admin';
+import { findAllPostAdminCached } from '@/lib/posts/queries/admin';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { DeleteAdminPost } from '../Admin/DeletePostAdmin';
 
 export default async function PostsListAdmin() {
-  const posts = await findAllPostAdmin();
+  const posts = await findAllPostAdminCached();
 
   return (
     <div className='mb-16'>

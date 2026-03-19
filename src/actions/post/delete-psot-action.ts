@@ -1,7 +1,9 @@
 'use server';
 
 import { asyncDelay } from '@/helpers/async-delay';
+import { deletePostAdmin } from '@/lib/posts/queries/admin';
 import { postRepository } from '@/repositories/posts';
+import { revalidateTag } from 'next/cache';
 
 export async function deletePostAction(id: string) {
   await asyncDelay(1000);
@@ -20,7 +22,7 @@ export async function deletePostAction(id: string) {
     };
   }
 
-  const result = await postRepository.deleteById(id).catch(() => undefined);
+  const result = await deletePostAdmin(id).catch(() => undefined);
 
   if (result === undefined) {
     return {
@@ -30,6 +32,8 @@ export async function deletePostAction(id: string) {
 
   console.log(result);
   // console.log('clicado: ' + id);
+
+  revalidateTag('postsAdmin');
 
   return {
     message: `${findedPost.title} deletado`,
