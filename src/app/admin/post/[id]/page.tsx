@@ -1,7 +1,5 @@
 import { use } from 'react';
 
-export const dynamic = 'force-dinamyc';
-
 type AdminPostIdPageParams = {
   params: Promise<{ id: string }>;
 };
