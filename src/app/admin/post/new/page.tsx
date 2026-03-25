@@ -1,5 +1,4 @@
-import { Button } from '@/components/Button';
-import { BugIcon } from 'lucide-react';
+import { InputText } from '@/components/InputText';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,30 +6,11 @@ export default function AdminNewPostPage() {
   return (
     <div>
       <h1>AdminNewPostPage</h1>
-      <div className='flex gap-1 items-center py-2 flex-wrap'>
-        <Button variant='default' size='sm'>
-          <BugIcon /> Confirmar
-        </Button>
-        <Button variant='danger' size='md'>
-          <BugIcon /> Confirmar
-        </Button>
-        <Button variant='ghost' size='lg'>
-          <BugIcon /> Confirmar
-        </Button>
-      </div>
-      <div className='flex gap-1 items-center py-2 flex-wrap'>
-        <Button variant='default' size='sm' disabled>
-          <BugIcon /> Confirmar
-        </Button>
-        <Button variant='danger' size='md' disabled>
-          <BugIcon /> Confirmar
-        </Button>
-        <Button variant='ghost' size='lg' disabled>
-          <BugIcon /> Confirmar
-        </Button>
-        <Button variant='ghost' size='lg' className='w-full'>
-          <BugIcon /> Confirmar
-        </Button>
+      <div className='flex flex-col gap-2'>
+        <InputText labelText='Nome' placeholder='Digite o seu nome' />
+        <InputText labelText='Sobrenome' placeholder='Digite o seu sobrenome' />
+        <InputText placeholder='Desativado' disabled />
+        <InputText placeholder='Readonly' readOnly />
       </div>
     </div>
   );
