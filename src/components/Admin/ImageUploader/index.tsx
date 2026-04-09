@@ -4,12 +4,13 @@ import { uploadImageAction } from '@/actions/upload/upload-image-action';
 import { Button } from '@/components/Button';
 import { IMAGE_UPLOAD_MAX_SIZE } from '@/lib/constants';
 import { ImageUpIcon } from 'lucide-react';
-import { useRef, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { toast } from 'react-toastify';
 
 export function ImageUploader() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, startTranstion] = useTransition();
+  const [imgUrl, setimgUrl] = useState('');
 
   function handleChooseFile() {
     if (!fileInputRef.current) return;
@@ -25,13 +26,18 @@ export function ImageUploader() {
     const fileInput = fileInputRef.current;
     const file = fileInput?.files?.[0];
 
-    if (!file) return;
+    if (!file) {
+      fileInput.value = '';
+      setimgUrl('');
+      return;
+    }
 
     if (file.size > IMAGE_UPLOAD_MAX_SIZE) {
       const readablemaxSize = IMAGE_UPLOAD_MAX_SIZE / 1024;
       toast.error(`Tamanho muito grande. Max. ${readablemaxSize}KB`);
 
       fileInput.value = '';
+      setimgUrl('');
       return;
     }
 
@@ -41,14 +47,17 @@ export function ImageUploader() {
     startTranstion(async () => {
       const result = await uploadImageAction(formData);
 
-      console.log(result);
+      // console.log(result);
 
       if (result.error) {
         toast.error(result.error);
+        fileInput.value = '';
+        setimgUrl('');
         return;
       }
 
-      toast.success('Foi');
+      setimgUrl(result.url);
+      toast.success('Imagem enviada');
     });
 
     // console.log(formData.get('file'));
@@ -57,16 +66,28 @@ export function ImageUploader() {
   }
 
   return (
-    <div className='flex flex-col gap-2'>
+    <div className='flex flex-col gap-4 py-4'>
       <Button
         variant='default'
         type='button'
         className='bg-emerald-500 self-start py-4'
         onClick={handleChooseFile}
+        disabled={isUploading}
       >
         <ImageUpIcon />
         Enviar Imagem
       </Button>
+
+      {!!imgUrl && (
+        <div>
+          <p>
+            <b>URL:</b> {imgUrl}
+          </p>
+          {/* eslint-disable-next-line */}
+          <img src={imgUrl} className='max-w-3xs' />
+        </div>
+      )}
+
       <input
         className='hidden'
         ref={fileInputRef}
