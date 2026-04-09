@@ -5,6 +5,7 @@ import { InputCheckbox } from '@/components/InputCheckbox';
 import { InputText } from '@/components/InputText';
 import { MarkdownEditor } from '@/components/MarkdownEditor';
 import { useState } from 'react';
+import { ImageUploader } from '../ImageUploader';
 
 export function ManagePostForm() {
   const [contentValue, setContentValue] = useState('');
@@ -12,6 +13,8 @@ export function ManagePostForm() {
     <form action='' className='mt-16 mb-16'>
       <div className='flex flex-col gap-6'>
         <InputText labelText='Nome' />
+
+        <ImageUploader />
 
         <InputCheckbox labelText='Marcação' />
 
@@ -23,7 +26,7 @@ export function ManagePostForm() {
           setValue={setContentValue}
         />
 
-        <Button variant='default' size='md'>
+        <Button variant='default' size='md' type='submit'>
           Eviar
         </Button>
       </div>
