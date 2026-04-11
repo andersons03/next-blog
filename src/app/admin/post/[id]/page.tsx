@@ -1,14 +1,35 @@
-import { use } from 'react';
+import NotFoundPage from '@/app/not-found';
+import { ManagePostForm } from '@/components/Admin/ManagePostForm';
+import { makePublicPost } from '@/dto/post/dto';
+import { postRepository } from '@/repositories/posts';
+import { Metadata } from 'next';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Editar post',
+};
 
 type AdminPostIdPageParams = {
   params: Promise<{ id: string }>;
 };
 
-export default function AdminPostIdPage({ params }: AdminPostIdPageParams) {
-  const { id } = use(params);
+export default async function AdminPostIdPage({
+  params,
+}: AdminPostIdPageParams) {
+  const { id } = await params;
+  const post = await postRepository.findById(id).catch();
+
+  if (!id) return NotFoundPage();
+
+  const publicPost = makePublicPost(post);
+
   return (
-    <div>
-      <h1>AdminPostIdPage {id}</h1>
+    <div className='flex flex-col gap-6'>
+      <h1 className='text-xl font-extrabold'>
+        Editar post <b>{id}</b>
+      </h1>
+      <ManagePostForm publicPost={publicPost} />
     </div>
   );
 }
