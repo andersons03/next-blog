@@ -1,6 +1,9 @@
 'use server';
 
-import { PublicPost } from '@/dto/post/dto';
+import { makePartialPublicPost, PublicPost } from '@/dto/post/dto';
+import { getZodIssueErrorMessages } from '@/helpers/get-zoad-error-messages';
+import { PostCreateSchema } from '@/lib/posts/validation';
+import { PostModel } from '@/models/post/post-model';
 
 type createPostAction = {
   formState: PublicPost;
@@ -11,8 +14,6 @@ export async function createPostAction(
   prevState: createPostAction,
   formData: FormData,
 ): Promise<createPostAction> {
-  console.dir('action', typeof formData);
-
   if (!(formData instanceof FormData)) {
     return {
       formState: prevState.formState,
@@ -20,14 +21,29 @@ export async function createPostAction(
     };
   }
 
-  const formDataToObjt = Object.fromEntries(formData.entries());
+  const formDataToObj = Object.fromEntries(formData.entries());
+  const zoadParseObj = PostCreateSchema.safeParse(formDataToObj);
 
-  console.log('formDataToObjt: ', formDataToObjt);
+  if (!zoadParseObj.success) {
+    const errors = getZodIssueErrorMessages(zoadParseObj.error!.issues);
 
-  const title = formData.get('title')?.toString() || '';
+    return {
+      errors: errors,
+      formState: makePartialPublicPost(formDataToObj),
+    };
+  }
+
+  const validPostData = zoadParseObj.data;
+  const newPost: PostModel = {
+    ...validPostData,
+    id: Date.now().toString(),
+    slug: Math.random().toString(36),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
 
   return {
-    formState: { ...prevState.formState, title },
+    formState: newPost,
     errors: [],
   };
 }
