@@ -1,4 +1,4 @@
-export const dynamic = 'force-dinamyc';
+export const dynamic = 'force-dynamic';
 
 export default function AdminLoginPage() {
   return (
