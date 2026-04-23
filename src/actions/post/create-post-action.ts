@@ -2,8 +2,10 @@
 
 import { makePartialPublicPost, PublicPost } from '@/dto/post/dto';
 import { getZodIssueErrorMessages } from '@/helpers/get-zoad-error-messages';
+import { makeSlugFromText } from '@/helpers/make-slug-from-text';
 import { PostCreateSchema } from '@/lib/posts/validation';
 import { PostModel } from '@/models/post/post-model';
+import { v4 as uuidv4 } from 'uuid';
 
 type createPostAction = {
   formState: PublicPost;
@@ -36,8 +38,8 @@ export async function createPostAction(
   const validPostData = zoadParseObj.data;
   const newPost: PostModel = {
     ...validPostData,
-    id: Date.now().toString(),
-    slug: Math.random().toString(36),
+    id: uuidv4(),
+    slug: makeSlugFromText(validPostData.title),
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
