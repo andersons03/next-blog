@@ -1,6 +1,6 @@
 import { postRepository } from '@/repositories/posts';
 import { unstable_cache } from 'next/cache';
-import { notFound } from 'next/navigation';
+// import { notFound } from 'next/navigation';
 
 export const findAllPublicPostsCached = unstable_cache(
   async () => await postRepository.findAllPublic(),
@@ -16,11 +16,6 @@ export const findPublicPostBySlugCached = (slug: string) =>
       const post = await postRepository
         .findBySlugPublic(slug)
         .catch(() => undefined);
-
-      if (!post) {
-        notFound();
-      }
-
       return post;
     },
     ['posts'],

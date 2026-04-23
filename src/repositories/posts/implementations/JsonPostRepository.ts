@@ -58,4 +58,10 @@ export class JsonPostRepository implements IPostRepository {
     }
     return foundPost;
   }
+
+  async deleteById(postId: string): Promise<{ deletedPost: string }[]> {
+    await this.findById(postId);
+    //TODO: implementar função
+    return [{ deletedPost: 'Post Deletado' }];
+  }
 }

@@ -4,9 +4,16 @@ import { PostDate } from '../PostDate';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
+import { notFound } from 'next/navigation';
 
 export const SinglePost = async ({ slug }: { slug: string }) => {
-  const post = await findPublicPostBySlugCached(slug);
+  const getPost = findPublicPostBySlugCached(slug);
+  const post = await getPost();
+
+  if (!post) {
+    notFound();
+  }
+
   return (
     <article>
       <header className='mb-14'>
