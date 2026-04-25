@@ -5,6 +5,9 @@ import { getZodIssueErrorMessages } from '@/helpers/get-zoad-error-messages';
 import { makeSlugFromText } from '@/helpers/make-slug-from-text';
 import { PostCreateSchema } from '@/lib/posts/validation';
 import { PostModel } from '@/models/post/post-model';
+import { postRepository } from '@/repositories/posts';
+import { revalidateTag } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 
 type createPostAction = {
@@ -44,8 +47,28 @@ export async function createPostAction(
     updatedAt: new Date().toISOString(),
   };
 
-  return {
-    formState: newPost,
-    errors: [],
-  };
+  try {
+    await postRepository.create(newPost);
+  } catch (e: unknown) {
+    if (e instanceof Error) {
+      return {
+        formState: newPost,
+        errors: [e.message],
+      };
+    }
+
+    return {
+      formState: newPost,
+      errors: ['Erro desconhecido'],
+    };
+  }
+
+  revalidateTag('posts');
+  revalidateTag('postsAdmin');
+  redirect(`/admin/post/${newPost.id}`);
+
+  // return {
+  //   formState: newPost,
+  //   errors: [],
+  // };
 }

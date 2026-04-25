@@ -23,5 +23,5 @@ export const findAllPostAdminCached = unstable_cache(
 );
 
 export const deletePostAdmin = async (id: string) => {
-  return postRepository.deleteById(id);
+  return postRepository.delete(id);
 };

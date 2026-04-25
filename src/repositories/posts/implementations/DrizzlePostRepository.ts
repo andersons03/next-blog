@@ -52,16 +52,75 @@ export class DrizzlePostRepository implements IPostRepository {
     return result;
   }
 
-  async deleteById(postId: string): Promise<{ deletedPost: string }[]> {
-    logColor(Date.now(), 'deleteById');
+  // async deleteById(postId: string): Promise<{ deletedPost: string }[]> {
+  //   logColor(Date.now(), 'deleteById');
 
-    const result = await drizzleDb
-      .delete(postsTable)
-      .where(eq(postsTable.id, postId))
-      .returning({ deletedPost: postsTable.title });
+  //   const result = await drizzleDb
+  //     .delete(postsTable)
+  //     .where(eq(postsTable.id, postId))
+  //     .returning({ deletedPost: postsTable.title });
 
-    if (result.length <= 0) throw new Error('Post não encontrado.');
+  //   if (result.length <= 0) throw new Error('Post não encontrado.');
 
-    return result;
+  //   return result;
+  // }
+
+  async delete(postId: string): Promise<PostModel> {
+    const post = await drizzleDb.query.posts.findFirst({
+      where: (posts, { eq }) => eq(posts.id, postId),
+    });
+
+    if (!post) {
+      throw new Error('Post não existe.');
+    }
+
+    await drizzleDb.delete(postsTable).where(eq(postsTable.id, postId));
+
+    return post;
+  }
+
+  async create(post: PostModel): Promise<PostModel> {
+    const postExist = await drizzleDb.query.posts.findFirst({
+      where: (posts, { or, eq }) =>
+        or(eq(posts.slug, post.slug), eq(posts.id, post.id)),
+      columns: { id: true },
+    });
+
+    if (!!postExist)
+      throw new Error('Post com ID ou slug já existente na base de dados');
+
+    await drizzleDb.insert(postsTable).values(post);
+    return post;
+  }
+
+  async update(
+    id: string,
+    newPostData: Omit<PostModel, 'id' | 'slug' | 'createdAt'>,
+  ): Promise<PostModel> {
+    const oldPost = await drizzleDb.query.posts.findFirst({
+      where: (posts, { eq }) => eq(posts.id, id),
+    });
+
+    if (!oldPost) {
+      throw new Error('Post não existe.');
+    }
+
+    const updatedAt = new Date().toISOString();
+    const postData = {
+      title: newPostData.title,
+      excerpt: newPostData.excerpt,
+      content: newPostData.content,
+      coverImageUrl: newPostData.coverImageUrl,
+      published: newPostData.published,
+      updatedAt: updatedAt,
+      author: newPostData.author,
+    };
+
+    await drizzleDb
+      .update(postsTable)
+      .set(postData)
+      .where(eq(postsTable.id, id));
+
+    return { ...oldPost, ...postData };
   }
 }
