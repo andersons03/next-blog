@@ -3,14 +3,15 @@ import { IPostRepository } from '../interface/IPostRepository';
 import { drizzleDb } from '@/db/drizzle';
 import { logColor } from '@/helpers/log-color';
 import { asyncDelay } from '@/helpers/async-delay';
-import { SIMULATE_WAIT_IN_MS } from '@/lib/constants';
 import { postsTable } from '@/db/drizzle/schema';
 import { eq } from 'drizzle-orm';
 // import { count, eq } from 'drizzle-orm';
 
+const simulateWaitMs = Number(process.env.SIMULATE_WAIT_IN_MS) || 0;
+
 export class DrizzlePostRepository implements IPostRepository {
   async findAllPublic(): Promise<PostModel[]> {
-    await asyncDelay(SIMULATE_WAIT_IN_MS, true);
+    await asyncDelay(simulateWaitMs, true);
     logColor(Date.now(), 'findAllPublic');
     const result = await drizzleDb.query.posts.findMany({
       where: (posts, { eq }) => eq(posts.published, true),
@@ -20,7 +21,7 @@ export class DrizzlePostRepository implements IPostRepository {
   }
 
   async findBySlugPublic(slug: string): Promise<PostModel> {
-    await asyncDelay(SIMULATE_WAIT_IN_MS, true);
+    await asyncDelay(simulateWaitMs, true);
     logColor(Date.now(), 'findBySlugPublic');
     const result = await drizzleDb.query.posts.findFirst({
       where: (posts, { eq, and }) =>
@@ -33,7 +34,7 @@ export class DrizzlePostRepository implements IPostRepository {
   }
 
   async findAll(): Promise<PostModel[]> {
-    await asyncDelay(SIMULATE_WAIT_IN_MS, true);
+    await asyncDelay(simulateWaitMs, true);
     logColor(Date.now(), 'findAll');
     const result = await drizzleDb.query.posts.findMany();
 
@@ -41,7 +42,7 @@ export class DrizzlePostRepository implements IPostRepository {
   }
 
   async findById(postId: string): Promise<PostModel> {
-    await asyncDelay(SIMULATE_WAIT_IN_MS, true);
+    await asyncDelay(simulateWaitMs, true);
     logColor(Date.now(), 'findById');
     const result = await drizzleDb.query.posts.findFirst({
       where: (posts, { eq }) => eq(posts.id, postId),
