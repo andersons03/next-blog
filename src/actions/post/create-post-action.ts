@@ -13,6 +13,7 @@ import { v4 as uuidv4 } from 'uuid';
 type createPostAction = {
   formState: PublicPost;
   errors: string[];
+  success?: true;
 };
 
 export async function createPostAction(

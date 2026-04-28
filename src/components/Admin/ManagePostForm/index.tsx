@@ -8,19 +8,42 @@ import { useActionState, useEffect, useState } from 'react';
 import { ImageUploader } from '../ImageUploader';
 import { makePartialPublicPost, PublicPost } from '@/dto/post/dto';
 import { createPostAction } from '@/actions/post/create-post-action';
+import { updatePostAction } from '@/actions/post/update-post-action';
 import { toast } from 'react-toastify';
 
-type ManagePostFormProps = {
-  publicPost?: PublicPost;
+type ManagePostFormUpdateProps = {
+  publicPost: PublicPost;
+  mode: 'update';
 };
 
-export function ManagePostForm({ publicPost }: ManagePostFormProps) {
+type ManagePostFormCreateProps = {
+  mode: 'create';
+};
+
+type ManagePostFormProps =
+  | ManagePostFormUpdateProps
+  | ManagePostFormCreateProps;
+
+export function ManagePostForm(props: ManagePostFormProps) {
+  const { mode } = props;
+
+  let publicPost;
+  if (mode === 'update') {
+    publicPost = props.publicPost;
+  }
+
   const initialState = {
     formState: makePartialPublicPost(publicPost),
     errors: [],
   };
+
+  const actionsMap = {
+    create: createPostAction,
+    update: updatePostAction,
+  };
+
   const [state, actionDispatch, isPending] = useActionState(
-    createPostAction,
+    actionsMap[mode],
     initialState,
   );
 
@@ -30,6 +53,13 @@ export function ManagePostForm({ publicPost }: ManagePostFormProps) {
       state.errors.forEach(erro => toast.error(erro));
     }
   }, [state.errors]);
+
+  useEffect(() => {
+    if (state.success) {
+      toast.dismiss();
+      toast.success('Post atualizado com sucesso!');
+    }
+  }, [state.success]);
 
   const { formState } = state;
   const [contentValue, setContentValue] = useState(formState.content);
@@ -61,6 +91,7 @@ export function ManagePostForm({ publicPost }: ManagePostFormProps) {
           placeholder='Digite o nome do autor'
           type='text'
           defaultValue={formState.author}
+          disabled={isPending}
         />
 
         <InputText
@@ -69,6 +100,7 @@ export function ManagePostForm({ publicPost }: ManagePostFormProps) {
           placeholder='Digite o título'
           type='text'
           defaultValue={formState.title}
+          disabled={isPending}
         />
 
         <InputText
@@ -77,17 +109,18 @@ export function ManagePostForm({ publicPost }: ManagePostFormProps) {
           placeholder='Digite o resumo'
           type='text'
           defaultValue={formState.excerpt}
+          disabled={isPending}
         />
 
         <MarkdownEditor
           labelText='Conteúdo'
-          disabled={false}
+          disabled={isPending}
           textAreaName='content'
           value={contentValue}
           setValue={setContentValue}
         />
 
-        <ImageUploader />
+        <ImageUploader disabled={isPending} />
 
         <InputText
           labelText='URL da imagem de capa'
@@ -95,6 +128,7 @@ export function ManagePostForm({ publicPost }: ManagePostFormProps) {
           placeholder='Digite a url da imagem'
           type='text'
           defaultValue={formState.coverImageUrl}
+          disabled={isPending}
         />
 
         <InputCheckbox

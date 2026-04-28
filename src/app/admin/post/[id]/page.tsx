@@ -29,7 +29,7 @@ export default async function AdminPostIdPage({
       <h1 className='text-xl font-extrabold'>
         Editar post <b>{id}</b>
       </h1>
-      <ManagePostForm publicPost={publicPost} />
+      <ManagePostForm mode='update' publicPost={publicPost} />
     </div>
   );
 }

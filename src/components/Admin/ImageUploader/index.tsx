@@ -7,7 +7,11 @@ import { ImageUpIcon } from 'lucide-react';
 import { useRef, useState, useTransition } from 'react';
 import { toast } from 'react-toastify';
 
-export function ImageUploader() {
+type ImageUploaderProps = {
+  disabled?: boolean;
+};
+
+export function ImageUploader({ disabled = false }: ImageUploaderProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, startTranstion] = useTransition();
   const [imgUrl, setimgUrl] = useState('');
@@ -72,7 +76,7 @@ export function ImageUploader() {
         type='button'
         className='bg-emerald-500 self-start py-4'
         onClick={handleChooseFile}
-        disabled={isUploading}
+        disabled={isUploading || disabled}
       >
         <ImageUpIcon />
         Enviar Imagem
@@ -95,7 +99,7 @@ export function ImageUploader() {
         name='file'
         accept='image/*'
         onChange={handleChange}
-        disabled={isUploading}
+        disabled={isUploading || disabled}
       />
     </div>
   );
