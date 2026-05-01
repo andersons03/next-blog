@@ -3,6 +3,7 @@
 import { makePartialPublicPost, PublicPost } from '@/dto/post/dto';
 import { getZodIssueErrorMessages } from '@/helpers/get-zoad-error-messages';
 import { makeSlugFromText } from '@/helpers/make-slug-from-text';
+import { verifyLoginSession } from '@/lib/login/manage-login';
 import { PostCreateSchema } from '@/lib/posts/validation';
 import { PostModel } from '@/models/post/post-model';
 import { postRepository } from '@/repositories/posts';
@@ -29,6 +30,15 @@ export async function createPostAction(
 
   const formDataToObj = Object.fromEntries(formData.entries());
   const zoadParseObj = PostCreateSchema.safeParse(formDataToObj);
+
+  const isAuthenticated = await verifyLoginSession();
+
+  if (!isAuthenticated) {
+    return {
+      formState: makePartialPublicPost(formDataToObj),
+      errors: ['Faça login em outra aba antes de salvar.'],
+    };
+  }
 
   if (!zoadParseObj.success) {
     const errors = getZodIssueErrorMessages(zoadParseObj.error!.issues);

@@ -1,11 +1,21 @@
 'use server';
 
 import { asyncDelay } from '@/helpers/async-delay';
+import { verifyLoginSession } from '@/lib/login/manage-login';
 import { postRepository } from '@/repositories/posts';
 import { revalidateTag } from 'next/cache';
 
 export async function deletePostAction(id: string) {
   await asyncDelay(1000);
+
+  const isAuthenticated = await verifyLoginSession();
+
+  if (!isAuthenticated) {
+    return {
+      status: false,
+      message: 'Faça login novamente em outra aba',
+    };
+  }
 
   if (!id || typeof id !== 'string') {
     return {
