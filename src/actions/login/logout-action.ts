@@ -1,7 +1,10 @@
 'use server';
 
-import { asyncDelay } from '@/helpers/async-delay';
+import { deleteLoginSession } from '@/lib/login/manage-login';
+import { redirect } from 'next/navigation';
 
 export async function logoutAction() {
-  await asyncDelay(3000);
+  // await asyncDelay(3000);
+  await deleteLoginSession();
+  redirect('/');
 }
