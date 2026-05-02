@@ -15,6 +15,15 @@ export async function loginAction(
 ): Promise<loginActionState> {
   await asyncDelay(3000);
 
+  const allowLogin = Boolean(Number(process.env.ALLOW_LOGIN));
+
+  if (!allowLogin) {
+    return {
+      username: '',
+      error: 'Login não permitido',
+    };
+  }
+
   if (!(formData instanceof FormData)) {
     return {
       username: '',
