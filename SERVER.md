@@ -7,6 +7,7 @@ Comandos para iniciar o site do zero:
 # Instalar todos os pacotes
 npm i
 # Configure o .env.local
+npm run migrate:generate
 npm run migrate
 npm run seed # Seed é opcional
 
